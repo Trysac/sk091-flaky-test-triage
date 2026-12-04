@@ -27,27 +27,8 @@ class ReporterTest {
     String json =
         Reporter.json(List.of(new Finding("SK091-R01", "ATest.java", 3, "", message, "fix")));
     String expected =
-        Q
-            + "message"
-            + Q
-            + ": "
-            + Q
-            + "a"
-            + BS
-            + Q
-            + "b"
-            + BS
-            + BS
-            + "c"
-            + BS
-            + "n"
-            + BS
-            + "r"
-            + BS
-            + "t"
-            + BS
-            + "u0001"
-            + Q;
+        Q + "message" + Q + ": " + Q + "a" + BS + Q + "b" + BS + BS + "c" + BS + "n" + BS + "r" + BS
+            + "t" + BS + "u0001" + Q;
     assertTrue(json.contains(expected), json);
     assertTrue(json.contains(Q + "method" + Q + ": null"));
   }

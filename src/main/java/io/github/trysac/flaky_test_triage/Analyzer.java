@@ -27,12 +27,12 @@ public final class Analyzer {
 
   private static final Pattern NEWLINE = Pattern.compile(String.valueOf((char) 10));
   private static final Pattern WS = Pattern.compile("[ ]+");
-  private static final Pattern ANNOTATION =
-      Pattern.compile("@[A-Za-z0-9_$.]+(?:[(][^()]*[)])?");
+  private static final Pattern ANNOTATION = Pattern.compile("@[A-Za-z0-9_$.]+(?:[(][^()]*[)])?");
   private static final Pattern CLASS_HEADER =
       Pattern.compile("(?:^|[ ])(?:class|interface|enum|record)[ ]");
   private static final Pattern METHOD_HEADER =
-      Pattern.compile("([A-Za-z_$][A-Za-z0-9_$]*)" + S + "[(][^()]*[)]" + S + "(?:throws[^{}()]*)?$");
+      Pattern.compile(
+          "([A-Za-z_$][A-Za-z0-9_$]*)" + S + "[(][^()]*[)]" + S + "(?:throws[^{}()]*)?$");
   private static final Pattern MUTABLE_NEW =
       Pattern.compile(
           W
@@ -209,7 +209,9 @@ public final class Analyzer {
     return true;
   }
 
-  /** Returns, for each line, the name of the test method the line belongs to, or an empty string. */
+  /**
+   * Returns, for each line, the name of the test method the line belongs to, or an empty string.
+   */
   private static String[] methodsByLine(String[] code) {
     String[] result = new String[code.length];
     Deque<Character> stack = new ArrayDeque<>();

@@ -106,7 +106,9 @@ final class Reporter {
       } else if (c == 9) {
         sb.append(BACKSLASH).append('t');
       } else if (c < 32) {
-        sb.append(BACKSLASH).append('u').append(String.format(java.util.Locale.ROOT, "%04x", (int) c));
+        sb.append(BACKSLASH)
+            .append('u')
+            .append(String.format(java.util.Locale.ROOT, "%04x", (int) c));
       } else {
         sb.append(c);
       }

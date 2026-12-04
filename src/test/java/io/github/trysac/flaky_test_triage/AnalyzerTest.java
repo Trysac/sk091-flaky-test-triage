@@ -71,7 +71,12 @@ class AnalyzerTest {
 
   @ParameterizedTest
   @ValueSource(
-      strings = {"new Random()", "Math.random()", "ThreadLocalRandom.current()", "UUID.randomUUID()"})
+      strings = {
+        "new Random()",
+        "Math.random()",
+        "ThreadLocalRandom.current()",
+        "UUID.randomUUID()"
+      })
   void unseededRandomGivesR03(String expression) {
     assertEquals(List.of("SK091-R03"), inMethod("Object x = " + expression + ";"));
   }
@@ -196,10 +201,9 @@ class AnalyzerTest {
             .isEmpty());
     assertTrue(inClass("void a() { assertIterableEquals(x, y); }").isEmpty());
     assertTrue(
-        ids(
-                "import java.util.HashSet;"
-                    + LF
-                    + "class ATest { void a() { assertIterableEquals(x, y); } }")
+        ids("import java.util.HashSet;"
+                + LF
+                + "class ATest { void a() { assertIterableEquals(x, y); } }")
             .isEmpty());
   }
 
@@ -224,11 +228,7 @@ class AnalyzerTest {
   void charLiteralHoldingAQuoteDoesNotOpenAString() {
     String source =
         String.join(
-            LF,
-            "class ATest {",
-            "  char c = '" + Q + "';",
-            "  void a() { Thread.sleep(1); }",
-            "}");
+            LF, "class ATest {", "  char c = '" + Q + "';", "  void a() { Thread.sleep(1); }", "}");
     assertEquals(List.of("SK091-R01"), ids(source));
   }
 

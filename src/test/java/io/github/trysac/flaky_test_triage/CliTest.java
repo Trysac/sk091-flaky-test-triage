@@ -35,7 +35,8 @@ class CliTest {
         PrintStream printErr = new PrintStream(err, true, StandardCharsets.UTF_8)) {
       code = Cli.run(args, printOut, printErr);
     }
-    return new Result(code, out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
+    return new Result(
+        code, out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
   }
 
   /** Copies a fixture folder into the temp dir, restoring the real names (drops the .txt). */
@@ -84,23 +85,23 @@ class CliTest {
   void jsonOutputIsExact() throws IOException {
     String expected =
         String.join(
-                LF,
-                "{",
-                "  'tool': 'flaky-triage',",
-                "  'total': 1,",
-                "  'findings': [",
-                "    {",
-                "      'rule': 'SK091-R01',",
-                "      'file': 'SleepTest.java',",
-                "      'line': 7,",
-                "      'method': 'waits',",
-                "      'message': 'Thread.sleep used as synchronization',",
-                "      'fix': 'Wait for the condition (latch, future or polling with a timeout)"
-                    + " instead of sleeping.'",
-                "    }",
-                "  ]",
-                "}")
-            .replace("'", Q)
+                    LF,
+                    "{",
+                    "  'tool': 'flaky-triage',",
+                    "  'total': 1,",
+                    "  'findings': [",
+                    "    {",
+                    "      'rule': 'SK091-R01',",
+                    "      'file': 'SleepTest.java',",
+                    "      'line': 7,",
+                    "      'method': 'waits',",
+                    "      'message': 'Thread.sleep used as synchronization',",
+                    "      'fix': 'Wait for the condition (latch, future or polling with a timeout)"
+                        + " instead of sleeping.'",
+                    "    }",
+                    "  ]",
+                    "}")
+                .replace("'", Q)
             + LF;
     assertEquals(expected, run("scan", stage("R01", "pos").toString()).out());
   }
@@ -110,7 +111,10 @@ class CliTest {
     Result found = run("scan", stage("R01", "pos").toString(), "--format", "md");
     assertEquals(1, found.code());
     assertTrue(
-        found.out().contains("| SK091-R01 | SleepTest.java:7 | waits | Thread.sleep used as synchronization |"),
+        found
+            .out()
+            .contains(
+                "| SK091-R01 | SleepTest.java:7 | waits | Thread.sleep used as synchronization |"),
         found.out());
     Result clean = run("scan", stage("R01", "neg").toString(), "--format", "md");
     assertEquals(0, clean.code());
