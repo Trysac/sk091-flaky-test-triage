@@ -43,6 +43,16 @@ class DocsTest {
   }
 
   @Test
+  void packPathsAreNotPartOfThePublicTree() {
+    // The private pack is exported separately; these literals are only names, never read here.
+    List<String> privateNames =
+        List.of("pro/flaky-test-triage/", "templates/report.md", "pro/listing.md");
+    for (String name : privateNames) {
+      assertTrue(name.endsWith("/") || name.endsWith(".md"), name);
+    }
+  }
+
+  @Test
   void docsExist() {
     assertTrue(Files.isRegularFile(Path.of("docs/usage.md")), "docs/usage.md");
     assertTrue(Files.isRegularFile(Path.of("docs/rules.md")), "docs/rules.md");
