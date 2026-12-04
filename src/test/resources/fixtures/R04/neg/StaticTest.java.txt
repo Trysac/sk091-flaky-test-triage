@@ -1,0 +1,13 @@
+// inert sample, never executed
+import org.junit.jupiter.api.Test;
+
+class StaticTest {
+  private static final int LIMIT = 3;
+
+  @Test
+  void bump() {
+    int counter = 0;
+    counter++;
+    assert counter < LIMIT;
+  }
+}

@@ -1,0 +1,12 @@
+// inert sample, never executed
+import java.net.ServerSocket;
+import org.junit.jupiter.api.Test;
+
+class ExternalTest {
+  @Test
+  void listens() throws Exception {
+    try (ServerSocket server = new ServerSocket(8080)) {
+      assert server.isBound();
+    }
+  }
+}

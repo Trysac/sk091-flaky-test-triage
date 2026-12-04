@@ -1,0 +1,11 @@
+// inert sample, never executed
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+
+class RandomTest {
+  @Test
+  void pick() {
+    Random random = new Random();
+    assert random.nextInt(10) >= 0;
+  }
+}

@@ -1,0 +1,10 @@
+// inert sample, never executed
+import org.junit.jupiter.api.Test;
+
+class OrderTest {
+  @Test
+  void first() {}
+
+  @Test
+  void second() {}
+}

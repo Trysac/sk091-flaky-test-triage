@@ -1,0 +1,9 @@
+// inert sample, never executed
+import org.junit.jupiter.api.Test;
+
+class SleepTest {
+  @Test
+  void waits() throws Exception {
+    Thread.sleep(500);
+  }
+}

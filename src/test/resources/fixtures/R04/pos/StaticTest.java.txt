@@ -1,0 +1,11 @@
+// inert sample, never executed
+import org.junit.jupiter.api.Test;
+
+class StaticTest {
+  private static int counter = 0;
+
+  @Test
+  void bump() {
+    counter++;
+  }
+}

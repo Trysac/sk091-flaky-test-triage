@@ -1,0 +1,14 @@
+// inert sample, never executed
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import org.junit.jupiter.api.Test;
+
+class ClockTest {
+  @Test
+  void year() {
+    Clock clock = Clock.fixed(Instant.EPOCH, ZoneOffset.UTC);
+    assert LocalDateTime.now(clock).getYear() == 1970;
+  }
+}

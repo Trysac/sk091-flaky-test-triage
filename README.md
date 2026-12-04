@@ -1,49 +1,68 @@
 # flaky-test-triage
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk091-flaky-test-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk091-flaky-test-triage/actions/workflows/ci.yml)
-
-Diagnose flaky Java tests by cause: timing, shared state, ordering, randomness, time and I/O. Reads test sources and returns causes with minimal fixes. Does not run tests
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Diagnose flaky Java tests by cause: timing, shared state, ordering, randomness, time and I/O.
+`flaky-triage` reads `*Test.java` sources and reports each probable cause with a minimal fix.
+It never compiles, runs or repeats tests, makes no network calls and reads no environment.
+Use it on your own code.
 
 ## Install
 
-Maven coordinates `io.github.trysac:flaky-test-triage`. Until it is published to Maven Central, build
-it from a release tag with `mvn install`, then declare:
+Requires JDK 21 and Maven.
 
-```xml
-<dependency>
-  <groupId>io.github.trysac</groupId>
-  <artifactId>flaky-test-triage</artifactId>
-  <version>0.1.0</version>
-</dependency>
+```sh
+mvn -q compile
+alias flaky-triage='java -cp target/classes io.github.trysac.flaky_test_triage.Main'
 ```
 
-Requires Java 21 or newer. No dependencies outside the standard library.
+The free Lite skill in `skill/flaky-test-triage/` needs no build: it is POSIX sh and awk.
 
 ## Usage
 
-```java
-import io.github.trysac.flaky_test_triage.Text;
-
-// normalize trims surrounding whitespace and lower-cases the text.
-String name = Text.normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   "); // throws BlankInputException ("input is blank")
+```sh
+flaky-triage scan <path> [--tests list.txt] [--format json|md]
 ```
 
-## Documentation
+`<path>` is a folder or one `.java` file. `--tests` limits the scan to the classes or
+`Class#method` entries in the list (one per line, `#` starts a comment line).
+`--format` is `json` (default) or `md`.
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```sh
+flaky-triage scan SleepTest.java
+```
 
-## License
+```json
+{
+  "tool": "flaky-triage",
+  "total": 1,
+  "findings": [
+    {
+      "rule": "SK091-R01",
+      "file": "SleepTest.java",
+      "line": 7,
+      "method": "waits",
+      "message": "Thread.sleep used as synchronization",
+      "fix": "Wait for the condition (latch, future or polling with a timeout) instead of sleeping."
+    }
+  ]
+}
+```
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+| Rule | Cause |
+|---|---|
+| SK091-R01 | `Thread.sleep` as synchronization |
+| SK091-R02 | wall clock (`now()`, `new Date()`) |
+| SK091-R03 | randomness without a seed |
+| SK091-R04 | mutable static state |
+| SK091-R05 | dependence on execution order |
+| SK091-R06 | real network, fixed port or fixed path |
+| SK091-R07 | order asserted on `HashMap`/`HashSet` |
+
+Details are in `docs/rules.md` and `docs/usage.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | no findings |
+| 1 | findings |
+| 2 | usage or input error |
