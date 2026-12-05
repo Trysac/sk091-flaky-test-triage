@@ -1,6 +1,8 @@
 ---
 name: flaky-test-triage
 description: "Diagnose flaky Java tests by cause: timing, shared state, ordering, randomness, time and I/O. Reads test sources and returns causes with minimal fixes. Does not run tests. Use when a Java test fails intermittently."
+metadata:
+  version: "1.0.0"
 ---
 
 # Flaky test triage (Lite)
@@ -14,6 +16,14 @@ it reads only the files you point it at, on your own code.
 - `Thread.sleep`, `new Date()` or an unseeded `Random` in a test.
 - Tests that share order or static state.
 - Failures that happen only in CI.
+
+## When NOT to use
+
+- Running tests repeatedly to prove flakiness: the skill reads sources and does not run tests; use your CI rerun data.
+- Tests in languages other than Java: the patterns target Java tests.
+- Weak assertions rather than flakiness: use ai-test-reviewer.
+- Production concurrency bugs: use concurrency-review.
+- Slow pipelines in general: use gitlab-azure-pipelines-optimizer.
 
 ## Agent flow
 
